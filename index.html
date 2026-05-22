@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#c9b99a" />
+  <meta name="description" content="Revisão de História – Idade Média por Lucas M" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Revisão Lucas M" />
+  <title>Revisão – Idade Média | Lucas M</title>
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:    '#f5f0e8',
+            parchment:'#ede5d0',
+            sand:     '#d9c9aa',
+            tan:      '#c9b99a',
+            brown:    '#8b6f47',
+            darkbrown:'#5c4425',
+            espresso: '#3a2510',
+            accent:   '#a0522d',
+            accentlt: '#c8763a',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            body:    ['Lato', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #f5f0e8;
+      font-family: 'Lato', sans-serif;
+      color: #3a2510;
+    }
+
+    /* ── Grain overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 999;
+    }
+
+    /* ── Nav pill ── */
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #ede5d0;
+      border: 1.5px solid #c9b99a;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #5c4425;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+    .nav-pill:hover {
+      background: #8b6f47;
+      color: #f5f0e8;
+      border-color: #8b6f47;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(90,50,20,0.18);
+    }
+    .nav-pill .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #c8763a;
+      flex-shrink: 0;
+    }
+
+    /* ── Section card ── */
+    .section-card {
+      background: #ede5d0;
+      border: 1.5px solid #d9c9aa;
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(90,50,20,0.07);
+      transition: box-shadow 0.2s;
+    }
+    .section-card:hover { box-shadow: 0 6px 24px rgba(90,50,20,0.12); }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #5c4425;
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title .icon {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: #c9b99a;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+
+    .section-body {
+      font-size: 0.96rem;
+      line-height: 1.75;
+      color: #3a2510;
+    }
+    .section-body strong { color: #5c4425; }
+
+    /* ── Tag badge ── */
+    .tag {
+      display: inline-block;
+      background: #c9b99a;
+      color: #3a2510;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* ── Divider ── */
+    .fancy-divider {
+      display: flex; align-items: center; gap: 10px;
+      margin: 28px 0;
+    }
+    .fancy-divider::before, .fancy-divider::after {
+      content: ''; flex: 1;
+      height: 1px; background: #c9b99a;
+    }
+    .fancy-divider span {
+      font-size: 1rem; color: #c8763a;
+    }
+
+    /* ── Quiz ── */
+    .quiz-card {
+      background: #ede5d0;
+      border: 1.5px solid #d9c9aa;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .quiz-q {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #5c4425;
+      margin-bottom: 14px;
+    }
+    .quiz-opt {
+      display: block; width: 100%;
+      text-align: left;
+      background: #f5f0e8;
+      border: 1.5px solid #c9b99a;
+      border-radius: 10px;
+      padding: 11px 16px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      color: #3a2510;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, transform 0.12s;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: #d9c9aa;
+      border-color: #8b6f47;
+      transform: translateX(3px);
+    }
+    .quiz-opt.correct {
+      background: #d4edda !important;
+      border-color: #5a8a5e !important;
+      color: #2d5a30 !important;
+      font-weight: 700;
+    }
+    .quiz-opt.wrong {
+      background: #f8d7da !important;
+      border-color: #9e4a4a !important;
+      color: #7b2222 !important;
+    }
+    .quiz-opt:disabled { cursor: default; }
+    .quiz-feedback {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background:#d4edda; color:#2d5a30; }
+    .quiz-feedback.err { background:#f8d7da; color:#7b2222; }
+
+    /* ── Progress bar ── */
+    #quiz-progress-bar {
+      height: 6px;
+      background: #c9b99a;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* ── Score badge ── */
+    #score-badge {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #5c4425;
+    }
+
+    /* ── Scroll to top ── */
+    #top-btn {
+      position: fixed;
+      bottom: 22px; right: 18px;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: #8b6f47;
+      color: #f5f0e8;
+      border: none;
+      font-size: 1.3rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(90,50,20,0.25);
+      transition: background 0.2s, transform 0.15s;
+      z-index: 100;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s, transform 0.15s;
+    }
+    #top-btn.visible { opacity: 1; pointer-events: auto; }
+    #top-btn:hover { background: #5c4425; transform: scale(1.08); }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(18px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.5s ease both; }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+<!-- ══════════════════════════════════════════ HEADER -->
+<header class="sticky top-0 z-50" style="background:rgba(237,229,208,0.92);backdrop-filter:blur(10px);border-bottom:1.5px solid #d9c9aa;">
+  <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div>
+      <p class="font-display font-bold text-darkbrown text-base leading-tight">Revisão de Lucas M</p>
+      <p class="text-xs text-brown font-body" style="letter-spacing:0.05em;">História · Idade Média</p>
+    </div>
+    <span class="tag" style="margin:0;">Hist.</span>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════ HERO -->
+<section class="max-w-2xl mx-auto px-4 pt-10 pb-4 fade-up" id="top">
+  <p class="text-xs font-body font-bold uppercase tracking-widest text-accent mb-2">Caderno Digital</p>
+  <h1 class="font-display font-bold text-espresso leading-tight mb-3" style="font-size:2.1rem;">Idade Média</h1>
+  <p class="font-body text-brown text-sm leading-relaxed mb-6">
+    Do colapso de Roma ao florescimento do comércio medieval — tudo que cai na prova, organizado para você revisar rápido.
+  </p>
+
+  <!-- NAV PILLS -->
+  <div class="flex flex-wrap gap-2 mb-2">
+    <a href="#s1" class="nav-pill"><span class="dot"></span>476 d.C.</a>
+    <a href="#s2" class="nav-pill"><span class="dot"></span>Cristianismo</a>
+    <a href="#s3" class="nav-pill"><span class="dot"></span>Feudalismo</a>
+    <a href="#s4" class="nav-pill"><span class="dot"></span>Crise</a>
+    <a href="#s5" class="nav-pill"><span class="dot"></span>Cruzadas</a>
+    <a href="#s6" class="nav-pill"><span class="dot"></span>Renascimento</a>
+    <a href="#quiz" class="nav-pill" style="background:#8b6f47;color:#f5f0e8;border-color:#8b6f47;"><span class="dot" style="background:#f5f0e8;"></span>Treino Quiz</a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ CONTENT -->
+<main class="max-w-2xl mx-auto px-4 pb-10">
+
+  <!-- S1 -->
+  <div class="section-card fade-up delay-1" id="s1">
+    <span class="tag">476 d.C.</span>
+    <div class="section-title">
+      <span class="icon">🏛️</span>
+      <span>Queda do Império Romano</span>
+    </div>
+    <div class="section-body">
+      <strong>476 d.C.</strong> — O Império Romano cai por causa das <strong>Invasões Bárbaras</strong>. Surgem os <strong>Reinos Germânicos</strong> e começa a Idade Média.
+    </div>
+  </div>
+
+  <!-- S2 -->
+  <div class="section-card fade-up delay-2" id="s2">
+    <span class="tag">Religião</span>
+    <div class="section-title">
+      <span class="icon">✝️</span>
+      <span>O Cristianismo</span>
+    </div>
+    <div class="section-body">
+      O <strong>Cristianismo</strong> passa de perseguido a religião oficial do império, dominando completamente o pensamento medieval com o <strong>Teocentrismo</strong> (Deus no centro de tudo).
+    </div>
+  </div>
+
+  <!-- S3 -->
+  <div class="section-card fade-up delay-3" id="s3">
+    <span class="tag">Alta Idade Média</span>
+    <div class="section-title">
+      <span class="icon">🏰</span>
+      <span>O Feudalismo</span>
+    </div>
+    <div class="section-body">
+      <strong>Alta Idade Média = Feudalismo.</strong> A Europa se organiza em feudos: o senhor doa terra ao vassalo em troca de fidelidade. Os camponeses trabalham, pagam impostos (<strong>talha, corveia, banalidades</strong>) e não têm mobilidade social. A sociedade é dividida em três grupos fixos —
+      <strong>Clero reza, Nobreza guerreia, Plebe trabalha.</strong>
+    </div>
+  </div>
+
+  <!-- S4 -->
+  <div class="section-card" id="s4">
+    <span class="tag">Baixa Idade Média</span>
+    <div class="section-title">
+      <span class="icon">📉</span>
+      <span>A Crise do Feudalismo</span>
+    </div>
+    <div class="section-body">
+      <strong>Baixa Idade Média = Crise.</strong> A população cresce, falta comida, os senhores expulsam os servos. As pessoas migram para as cidades, surge o comércio e nasce a <strong>Burguesia</strong>.
+    </div>
+  </div>
+
+  <!-- S5 -->
+  <div class="section-card" id="s5">
+    <span class="tag">Conflito</span>
+    <div class="section-title">
+      <span class="icon">⚔️</span>
+      <span>As Cruzadas</span>
+    </div>
+    <div class="section-body">
+      <strong>Cruzadas</strong> — Igreja convoca guerras para retomar <strong>Jerusalém</strong> dos muçulmanos. <strong>8 cruzadas</strong> no total. Efeito principal: abriram rotas comerciais com o Oriente.
+    </div>
+  </div>
+
+  <!-- S6 -->
+  <div class="section-card" id="s6">
+    <span class="tag">Economia</span>
+    <div class="section-title">
+      <span class="icon">🪙</span>
+      <span>Renascimento Comercial</span>
+    </div>
+    <div class="section-body">
+      <strong>Renascimento Comercial</strong> — cidades crescem, comércio explode, surgem os <strong>bancos</strong>, as corporações de ofício e as guildas. Destaques: <strong>Veneza, Gênova e Pisa</strong>.
+    </div>
+  </div>
+
+  <!-- ── DIVIDER ── -->
+  <div class="fancy-divider"><span>⚜</span></div>
+
+  <!-- ══════════════════════════════════════════ QUIZ -->
+  <section id="quiz">
+    <div class="mb-5">
+      <p class="text-xs font-bold uppercase tracking-widest text-accent mb-1">Treino</p>
+      <h2 class="font-display font-bold text-darkbrown text-2xl">Quiz Rápido</h2>
+      <p class="text-sm text-brown mt-1">Uma tentativa por pergunta. Boa sorte!</p>
+    </div>
+
+    <!-- Progress -->
+    <div class="mb-4">
+      <div class="flex justify-between text-xs text-brown mb-1 font-body">
+        <span id="progress-label">Pergunta 0 de 6</span>
+        <span id="score-label">Acertos: 0</span>
+      </div>
+      <div class="w-full rounded-full" style="background:#d9c9aa;height:6px;">
+        <div id="quiz-progress-bar" style="width:0%;"></div>
+      </div>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <!-- Result -->
+    <div id="quiz-result" class="section-card text-center hidden">
+      <p class="font-display text-darkbrown text-lg font-bold mb-1">Resultado Final</p>
+      <div id="score-badge" class="mb-2"></div>
+      <p id="score-msg" class="text-brown text-sm mb-4 font-body"></p>
+      <button onclick="restartQuiz()"
+        class="nav-pill" style="background:#8b6f47;color:#f5f0e8;border-color:#8b6f47;font-size:0.85rem;padding:10px 24px;">
+        🔁 Tentar Novamente
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="fancy-divider mt-8"><span>⚜</span></div>
+  <p class="text-center text-xs text-brown font-body pb-6" style="letter-spacing:0.04em;">
+    Revisão de <strong>Lucas M</strong> · História · Idade Média
+  </p>
+</main>
+
+<!-- Scroll to top -->
+<button id="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Voltar ao topo">↑</button>
+
+<script>
+// ── QUIZ DATA ──────────────────────────────────────────────────────
+const questions = [
+  {
+    q: "Em que ano o Império Romano do Ocidente caiu, marcando o início da Idade Média?",
+    opts: ["395 d.C.", "476 d.C.", "313 d.C.", "800 d.C."],
+    correct: 1
+  },
+  {
+    q: "Como se chama a visão de mundo medieval em que Deus está no centro de tudo?",
+    opts: ["Antropocentrismo", "Humanismo", "Teocentrismo", "Racionalismo"],
+    correct: 2
+  },
+  {
+    q: "Na Alta Idade Média, qual era o nome do imposto em que o camponês trabalhava dias gratuitos nas terras do senhor?",
+    opts: ["Talha", "Banalidades", "Corveia", "Dízimo"],
+    correct: 2
+  },
+  {
+    q: "Qual é a divisão correta da sociedade feudal (tripartida)?",
+    opts: ["Rei, Nobre, Servo", "Clero, Nobreza, Plebe", "Papa, Bispo, Padre", "Suserano, Vassalo, Servo"],
+    correct: 1
+  },
+  {
+    q: "Qual foi o efeito principal das Cruzadas para a economia europeia?",
+    opts: ["Destruição do comércio", "Fim do feudalismo imediato", "Abertura de rotas comerciais com o Oriente", "Unificação dos reinos germânicos"],
+    correct: 2
+  },
+  {
+    q: "Quais cidades italianas se destacaram no Renascimento Comercial?",
+    opts: ["Roma, Milão e Nápoles", "Florença, Turim e Bolonha", "Veneza, Gênova e Pisa", "Palermo, Siena e Modena"],
+    correct: 2
+  },
+  {
+    q: "O que os camponeses expulsos dos feudos na Baixa Idade Média fizeram?",
+    opts: ["Tornaram-se monges", "Migraram para as cidades e tornaram-se burgueses", "Uniram-se às cruzadas imediatamente", "Compraram suas próprias terras"],
+    correct: 1
+  },
+  {
+    q: "Quantas Cruzadas foram realizadas no total?",
+    opts: ["4", "6", "8", "10"],
+    correct: 2
+  },
+  {
+    q: "O que surgiu a partir do crescimento do comércio no período do Renascimento Comercial?",
+    opts: ["A Inquisição", "Os bancos, corporações de ofício e guildas", "O sistema feudal", "O Sacro Império Romano"],
+    correct: 1
+  },
+  {
+    q: "Qual Édito, em 313 d.C., legalizou o Cristianismo no Império Romano?",
+    opts: ["Édito de Tessalônica", "Édito de Roma", "Édito de Milão", "Édito de Constantinopla"],
+    correct: 2
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = 0;
+
+function shuffle(arr) {
+  return arr.map(v => ({ v, s: Math.random() })).sort((a,b)=>a.s-b.s).map(x=>x.v);
+}
+
+function renderQuestion(idx) {
+  const container = document.getElementById('quiz-container');
+  const q = questions[idx];
+
+  // Shuffle options keeping track of correct
+  const opts = q.opts.map((text, i) => ({ text, isCorrect: i === q.correct }));
+  const shuffled = shuffle(opts);
+
+  const card = document.createElement('div');
+  card.className = 'quiz-card fade-up';
+  card.id = `qcard-${idx}`;
+
+  card.innerHTML = `
+    <div class="quiz-q">${idx + 1}. ${q.q}</div>
+    ${shuffled.map((opt, i) => `
+      <button class="quiz-opt" data-idx="${i}" data-correct="${opt.isCorrect}" onclick="answer(this, ${idx})">
+        <span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#c9b99a;color:#3a2510;font-size:0.72rem;font-weight:700;text-align:center;line-height:22px;margin-right:10px;flex-shrink:0;">${String.fromCharCode(65+i)}</span>${opt.text}
+      </button>
+    `).join('')}
+    <div class="quiz-feedback" id="fb-${idx}"></div>
+  `;
+
+  container.appendChild(card);
+  updateProgress();
+}
+
+function answer(btn, idx) {
+  const card = document.getElementById(`qcard-${idx}`);
+  const allBtns = card.querySelectorAll('.quiz-opt');
+  const fb = document.getElementById(`fb-${idx}`);
+  const isCorrect = btn.dataset.correct === 'true';
+
+  allBtns.forEach(b => {
+    b.disabled = true;
+    if (b.dataset.correct === 'true') b.classList.add('correct');
+  });
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    fb.textContent = '✅ Correto! Muito bem!';
+    fb.className = 'quiz-feedback show ok';
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    fb.textContent = '❌ Errado. A resposta correta está destacada em verde.';
+    fb.className = 'quiz-feedback show err';
+  }
+
+  answered++;
+  document.getElementById('score-label').textContent = `Acertos: ${score}`;
+  updateProgress();
+
+  // Next question after delay
+  setTimeout(() => {
+    if (current < questions.length - 1) {
+      current++;
+      renderQuestion(current);
+      // Scroll to new card
+      setTimeout(() => {
+        const next = document.getElementById(`qcard-${current}`);
+        if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    } else {
+      showResult();
+    }
+  }, 1600);
+}
+
+function updateProgress() {
+  const total = questions.length;
+  const pct = (answered / total) * 100;
+  document.getElementById('quiz-progress-bar').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = `Pergunta ${Math.min(current + 1, total)} de ${total}`;
+}
+
+function showResult() {
+  const result = document.getElementById('quiz-result');
+  const badge = document.getElementById('score-badge');
+  const msg = document.getElementById('score-msg');
+  const total = questions.length;
+  const pct = Math.round((score / total) * 100);
+
+  badge.textContent = `${score} / ${total}`;
+
+  if (pct === 100) {
+    msg.textContent = '🏆 Perfeito! Você dominou a Idade Média.';
+  } else if (pct >= 70) {
+    msg.textContent = '📚 Muito bem! Revise os pontos que errou.';
+  } else if (pct >= 40) {
+    msg.textContent = '🔍 Está indo bem. Vale reler o conteúdo.';
+  } else {
+    msg.textContent = '💪 Continue estudando! Você consegue.';
+  }
+
+  result.classList.remove('hidden');
+  setTimeout(() => result.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+function restartQuiz() {
+  current = 0; score = 0; answered = 0;
+  document.getElementById('quiz-container').innerHTML = '';
+  document.getElementById('quiz-result').classList.add('hidden');
+  document.getElementById('score-label').textContent = 'Acertos: 0';
+  document.getElementById('quiz-progress-bar').style.width = '0%';
+  renderQuestion(0);
+  document.getElementById('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Init
+renderQuestion(0);
+
+// Scroll to top button
+const topBtn = document.getElementById('top-btn');
+window.addEventListener('scroll', () => {
+  topBtn.classList.toggle('visible', window.scrollY > 300);
+});
+</script>
+</body>
+</html>
